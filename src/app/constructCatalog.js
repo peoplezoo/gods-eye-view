@@ -11,6 +11,7 @@ import { LAYER_STATE_REGISTRY } from '../data/layerState.js';
 import { LOCAL_ONLY_LAYER_METADATA } from '../data/localOnlyLayers.js';
 import { createMilitaryRegistry } from '../layers/aircraft/classification.js';
 import { createApplicationFlights } from './layers/flights.js';
+import { createApplicationPatterns } from './layers/patternWatch.js';
 import { createApplicationMilitary } from './layers/militaryFlights.js';
 import { createApplicationVessels } from './layers/aisLiveVessels.js';
 import { createApplicationCctv } from './layers/cctv.js';
@@ -152,6 +153,7 @@ export function createApplicationCatalog({
         }),
         flights,
         military,
+        createApplicationPatterns({ flights, military }),
         createApplicationLocalAdsb({
           surface,
           enrichment: sources.flights,

@@ -105,7 +105,7 @@ test('the complete Realtime tool payload pins the manifest-generated layer relea
     // model-facing catalogs, adds vesselCategory and flag to ais-live-vessels,
     // and clarifies kind="region" vs kind="radius" and sortBy field names.
     // run_workflow adds one tool.
-    'bb3de4bb41a3fd032292623a2dbe9d53e02c374ebf3f819084da520c6186387f',
+    'e20cdfba9afff8759cf76da4a7e4bf7669c588427e01d9bcd3df05dda48617eb',
   );
 });
 

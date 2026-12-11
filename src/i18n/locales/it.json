@@ -5313,5 +5313,14 @@
   "Recent Imagery has its picture of that day": "Immagini recenti ha la sua immagine di quel giorno",
   "Show clouds": "Mostra nuvole",
   "Hide clouds": "Nascondi nuvole",
-  "Clouds can be shown on Sentinel-2 days only": "Le nuvole si vedono solo nei giorni Sentinel-2"
+  "Clouds can be shown on Sentinel-2 days only": "Le nuvole si vedono solo nei giorni Sentinel-2",
+  "Pattern Watch": "Monitoraggio pattern",
+  "CIRCLING": "IN CIRCOLO",
+  "TURNS": "giri",
+  "minutes": "minuti",
+  "Circling flags": "Segnalazioni di voli circolari",
+  "Aircraft whose recent track keeps turning one way inside a small area (≥2 revolutions over ≥4 minutes). A flag describes the flight path, not the mission: training, traffic watch, survey work, and airport holding stacks all circle. Tracks build from the enabled flight layers — turn on Live Flights or Military Aircraft and give it a few minutes.": "Aerei la cui traccia recente continua a girare nello stesso senso in un'area ristretta (almeno 2 giri in almeno 4 minuti). Una segnalazione descrive la traiettoria di volo, non la missione: addestramento, sorveglianza del traffico, rilievi e attese sugli aeroporti girano tutti in circolo. Le tracce si costruiscono dai livelli di volo attivi: attiva Voli in tempo reale o Aerei militari e lascia qualche minuto.",
+  "circling": "in circolo",
+  "Needs Live Flights or Military Aircraft enabled": "Richiede l'attivazione di Voli in tempo reale o Aerei militari",
+  "Watching for circling tracks — patterns need a few minutes of history": "In attesa di tracce circolari – i pattern richiedono alcuni minuti di storico"
 }

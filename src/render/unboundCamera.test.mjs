@@ -73,6 +73,9 @@ const DRAW_FROM_CALLER = new Set([
   './layers/earthquakes',
   './layers/bikeshare',
   './layers/gnss',
+  // Its circling rings draw through `drawOf`; it reads no camera, and its
+  // labels go to the world-overlay host.
+  './layers/patterns',
   './layers/perimeters',
   './layers/drone-airspace',
   './layers/awareness',

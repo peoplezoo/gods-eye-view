@@ -5053,5 +5053,14 @@
   "Recent Imagery has its picture of that day": "最近の衛星画像にその日の画像があります",
   "Show clouds": "雲を表示",
   "Hide clouds": "雲を非表示",
-  "Clouds can be shown on Sentinel-2 days only": "雲は Sentinel-2 の日のみ表示できます"
+  "Clouds can be shown on Sentinel-2 days only": "雲は Sentinel-2 の日のみ表示できます",
+  "Pattern Watch": "パターン監視",
+  "CIRCLING": "旋回中",
+  "TURNS": "旋回",
+  "minutes": "分",
+  "Circling flags": "旋回フラグ",
+  "Aircraft whose recent track keeps turning one way inside a small area (≥2 revolutions over ≥4 minutes). A flag describes the flight path, not the mission: training, traffic watch, survey work, and airport holding stacks all circle. Tracks build from the enabled flight layers — turn on Live Flights or Military Aircraft and give it a few minutes.": "直近の航跡が狭い範囲で一方向に回り続けている航空機（4分以上で2周以上）。フラグが示すのは飛行経路であり任務ではありません。訓練、交通監視、測量、空港の待機旋回なども旋回します。航跡は有効な航空機レイヤーから作られるため、「ライブフライト」または「軍用機」をオンにして数分待ってください。",
+  "circling": "旋回",
+  "Needs Live Flights or Military Aircraft enabled": "「ライブフライト」または「軍用機」を有効にしてください",
+  "Watching for circling tracks — patterns need a few minutes of history": "旋回する航跡を監視中 — パターン判定には数分間の履歴が必要です"
 }

@@ -5183,5 +5183,14 @@
   "Recent Imagery has its picture of that day": "Senaste bilder har dess bild från den dagen",
   "Show clouds": "Visa moln",
   "Hide clouds": "Dölj moln",
-  "Clouds can be shown on Sentinel-2 days only": "Moln kan bara visas på Sentinel-2-dagar"
+  "Clouds can be shown on Sentinel-2 days only": "Moln kan bara visas på Sentinel-2-dagar",
+  "Pattern Watch": "Mönsterbevakning",
+  "CIRCLING": "KRETSAR",
+  "TURNS": "varv",
+  "minutes": "minuter",
+  "Circling flags": "Cirkelflygningsflaggor",
+  "Aircraft whose recent track keeps turning one way inside a small area (≥2 revolutions over ≥4 minutes). A flag describes the flight path, not the mission: training, traffic watch, survey work, and airport holding stacks all circle. Tracks build from the enabled flight layers — turn on Live Flights or Military Aircraft and give it a few minutes.": "Flygplan vars senaste bana fortsätter att svänga åt samma håll inom ett litet område (minst 2 varv under minst 4 minuter). En flagga beskriver flygbanan, inte uppdraget: träning, trafikbevakning, mätflygning och väntmönster vid flygplatser kretsar också. Banor byggs från de aktiverade flyglagren – slå på Liveflyg eller Militärflyg och ge det några minuter.",
+  "circling": "kretsar",
+  "Needs Live Flights or Military Aircraft enabled": "Kräver att Liveflyg eller Militärflyg är aktiverat",
+  "Watching for circling tracks — patterns need a few minutes of history": "Letar efter kretsande banor – mönster kräver några minuters historik"
 }

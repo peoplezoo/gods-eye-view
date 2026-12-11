@@ -5443,5 +5443,14 @@
   "Recent Imagery has its picture of that day": "У «Свіжих знімках» є його знімок за цей день",
   "Show clouds": "Показати хмари",
   "Hide clouds": "Сховати хмари",
-  "Clouds can be shown on Sentinel-2 days only": "Хмари видно лише в дні Sentinel-2"
+  "Clouds can be shown on Sentinel-2 days only": "Хмари видно лише в дні Sentinel-2",
+  "Pattern Watch": "Моніторинг шаблонів",
+  "CIRCLING": "КРУЖЛЯЄ",
+  "TURNS": "витків",
+  "minutes": "хв",
+  "Circling flags": "Позначки кружляння",
+  "Aircraft whose recent track keeps turning one way inside a small area (≥2 revolutions over ≥4 minutes). A flag describes the flight path, not the mission: training, traffic watch, survey work, and airport holding stacks all circle. Tracks build from the enabled flight layers — turn on Live Flights or Military Aircraft and give it a few minutes.": "Літаки, чия остання траєкторія постійно повертає в один бік на невеликій ділянці (щонайменше 2 витки за щонайменше 4 хвилини). Позначка описує траєкторію польоту, а не місію: навчання, нагляд за рухом, геодезичні роботи та очікування над аеропортом теж кружляють. Траєкторії формуються з увімкнених шарів польотів: увімкніть «Живі польоти» або «Військові літаки» і дайте кілька хвилин.",
+  "circling": "кружляє",
+  "Needs Live Flights or Military Aircraft enabled": "Потрібно увімкнути «Живі польоти» або «Військові літаки»",
+  "Watching for circling tracks — patterns need a few minutes of history": "Очікування кружних траєкторій – для шаблонів потрібна історія за кілька хвилин"
 }

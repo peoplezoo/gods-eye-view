@@ -45,6 +45,18 @@ const AIRCRAFT_FIELDS = {
 
 const layers = [
   {
+    id: 'flight-patterns',
+    aliases: [
+      'pattern watch',
+      'patterns',
+      'circling aircraft',
+      'circling planes',
+    ],
+    context: false,
+    noQuery:
+      'Derived from live flight tracks; not an independent query source.',
+  },
+  {
     id: 'gnss-integrity',
     aliases: [
       'gnss integrity',

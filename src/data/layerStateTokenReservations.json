@@ -10,6 +10,7 @@
   ["drone-airspace", "8"],
   ["earthquakes", "e"],
   ["fire-perimeters", "2"],
+  ["flight-patterns", "04"],
   ["flights", "f"],
   ["gnss-integrity", "3"],
   ["local-dams", "q"],

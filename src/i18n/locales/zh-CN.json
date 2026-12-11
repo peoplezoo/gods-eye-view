@@ -5053,5 +5053,14 @@
   "Recent Imagery has its picture of that day": "近期影像中有它当天的图像",
   "Show clouds": "显示云层",
   "Hide clouds": "隐藏云层",
-  "Clouds can be shown on Sentinel-2 days only": "仅在 Sentinel-2 日期可显示云层"
+  "Clouds can be shown on Sentinel-2 days only": "仅在 Sentinel-2 日期可显示云层",
+  "Pattern Watch": "模式监测",
+  "CIRCLING": "盘旋中",
+  "TURNS": "圈",
+  "minutes": "分钟",
+  "Circling flags": "盘旋标记",
+  "Aircraft whose recent track keeps turning one way inside a small area (≥2 revolutions over ≥4 minutes). A flag describes the flight path, not the mission: training, traffic watch, survey work, and airport holding stacks all circle. Tracks build from the enabled flight layers — turn on Live Flights or Military Aircraft and give it a few minutes.": "近期航迹在一个小范围内持续朝同一方向转弯的飞机（至少4分钟内2圈以上）。标记描述的是飞行路径而非任务：训练、交通监视、测绘和机场等待航线都会盘旋。航迹来自已开启的航班图层，请开启“实时航班”或“军用飞机”并等待几分钟。",
+  "circling": "盘旋",
+  "Needs Live Flights or Military Aircraft enabled": "需要开启“实时航班”或“军用飞机”",
+  "Watching for circling tracks — patterns need a few minutes of history": "正在监测盘旋航迹——模式识别需要几分钟的历史数据"
 }

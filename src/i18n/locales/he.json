@@ -5313,5 +5313,14 @@
   "Recent Imagery has its picture of that day": "בצילומים אחרונים יש את התמונה שלו מאותו יום",
   "Show clouds": "הצגת עננים",
   "Hide clouds": "הסתרת עננים",
-  "Clouds can be shown on Sentinel-2 days only": "אפשר להציג עננים רק בימי Sentinel-2"
+  "Clouds can be shown on Sentinel-2 days only": "אפשר להציג עננים רק בימי Sentinel-2",
+  "Pattern Watch": "מעקב דפוסים",
+  "CIRCLING": "מסתובב במעגל",
+  "TURNS": "סיבובים",
+  "minutes": "דקות",
+  "Circling flags": "דגלי הקפה",
+  "Aircraft whose recent track keeps turning one way inside a small area (≥2 revolutions over ≥4 minutes). A flag describes the flight path, not the mission: training, traffic watch, survey work, and airport holding stacks all circle. Tracks build from the enabled flight layers — turn on Live Flights or Military Aircraft and give it a few minutes.": "מטוסים שהמסלול האחרון שלהם ממשיך להסתובב לכיוון אחד בתוך אזור קטן (לפחות 2 הקפות על פני לפחות 4 דקות). דגל מתאר את מסלול הטיסה, לא את המשימה: אימונים, מעקב תנועה, עבודות מדידה וערימות המתנה בשדה תעופה כולם מסתובבים במעגל. המסלולים נבנים משכבות הטיסה המופעלות: הפעילו טיסות חיות או מטוסים צבאיים והמתינו כמה דקות.",
+  "circling": "מסתובבים",
+  "Needs Live Flights or Military Aircraft enabled": "נדרש להפעיל טיסות חיות או מטוסים צבאיים",
+  "Watching for circling tracks — patterns need a few minutes of history": "מחפש מסלולי הקפה – דפוסים דורשים כמה דקות של היסטוריה"
 }

@@ -5703,5 +5703,14 @@
   "Recent Imagery has its picture of that day": "الصور الحديثة فيها صورته لذلك اليوم",
   "Show clouds": "إظهار السحب",
   "Hide clouds": "إخفاء السحب",
-  "Clouds can be shown on Sentinel-2 days only": "لا يمكن إظهار السحب إلا في أيام Sentinel-2"
+  "Clouds can be shown on Sentinel-2 days only": "لا يمكن إظهار السحب إلا في أيام Sentinel-2",
+  "Pattern Watch": "مراقبة الأنماط",
+  "CIRCLING": "دوران",
+  "TURNS": "دورات",
+  "minutes": "دقيقة",
+  "Circling flags": "تنبيهات الدوران",
+  "Aircraft whose recent track keeps turning one way inside a small area (≥2 revolutions over ≥4 minutes). A flag describes the flight path, not the mission: training, traffic watch, survey work, and airport holding stacks all circle. Tracks build from the enabled flight layers — turn on Live Flights or Military Aircraft and give it a few minutes.": "طائرات يدور مسارها الأخير باتجاه واحد داخل منطقة صغيرة (دورتان على الأقل خلال 4 دقائق على الأقل). التنبيه يصف مسار الرحلة وليس المهمة: التدريب ومراقبة حركة المرور وأعمال المسح وانتظار الطائرات فوق المطارات كلها تنتج دورانًا. تُبنى المسارات من طبقات الرحلات المفعّلة — فعّل «الرحلات المباشرة» أو «الطائرات العسكرية» وامنحها بضع دقائق.",
+  "circling": "دوران",
+  "Needs Live Flights or Military Aircraft enabled": "يلزم تفعيل «الرحلات المباشرة» أو «الطائرات العسكرية»",
+  "Watching for circling tracks — patterns need a few minutes of history": "جارٍ البحث عن مسارات الدوران — الأنماط تحتاج إلى بضع دقائق من السجل"
 }
