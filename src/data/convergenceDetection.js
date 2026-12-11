@@ -1,6 +1,6 @@
 // src/data/convergenceDetection.js — Convergence (rendezvous) detection over track history.
 //
-// Derived-intelligence layer, sibling to Pattern Watch: it reports where two
+// Derived-intelligence layer: it reports where two
 // independently tracked entities closed to the same place and time, held
 // proximity, then separated. It works over history ALREADY sitting client-side
 // (the trails the layers keep), and — like analystEngine — it is pure query
@@ -76,6 +76,11 @@ export function metersBetween(lat1, lon1, lat2, lon2) {
   return 2 * EARTH_R_M * Math.asin(Math.min(1, Math.sqrt(a)));
 }
 
+/** Wraps a longitude difference or value into [-180, 180), so tracks either side of the antimeridian join. */
+function wrapDeg180(deg) {
+  return ((((deg + 180) % 360) + 360) % 360) - 180;
+}
+
 /** Chronologically sorted copy of a track's fixes. */
 function sortedFixes(track) {
   return [...track.fixes].sort((a, b) => a.t - b.t);
@@ -116,11 +121,12 @@ export function resampleTrack(track, tGrid, maxGapS) {
   const f = sortedFixes(track);
   const ts = f.map((p) => p.t);
   const out = new Array(tGrid.length).fill(null);
+  // tGrid is ascending, so one forward pointer finds every bracketing pair.
+  let j = 0;
   for (let i = 0; i < tGrid.length; i += 1) {
     const t = tGrid[i];
     if (t < ts[0] || t > ts[ts.length - 1]) continue;
-    // find bracketing indices j-1, j with ts[j] >= t
-    let j = 0;
+    // advance to the bracketing index j with ts[j] >= t
     while (j < ts.length && ts[j] < t) j += 1;
     if (j === 0) {
       out[i] = { lat: f[0].lat, lon: f[0].lon };
@@ -134,9 +140,10 @@ export function resampleTrack(track, tGrid, maxGapS) {
     const tHi = ts[j];
     if (tHi - tLo > maxGapS) continue; // real gap: leave null
     const a = tHi === tLo ? 0 : (t - tLo) / (tHi - tLo);
+    // interpolate the shortest way round, so a track crossing 180° stays put
     out[i] = {
       lat: f[j - 1].lat + a * (f[j].lat - f[j - 1].lat),
-      lon: f[j - 1].lon + a * (f[j].lon - f[j - 1].lon),
+      lon: wrapDeg180(f[j - 1].lon + a * wrapDeg180(f[j].lon - f[j - 1].lon)),
     };
   }
   return out;
@@ -161,7 +168,7 @@ function median(xs) {
 function velocityMps(p0, p1, dt) {
   if (!p0 || !p1 || dt <= 0) return null;
   const meanLat = ((p0.lat + p1.lat) / 2) * (Math.PI / 180);
-  const east = (p1.lon - p0.lon) * 111_320 * Math.cos(meanLat);
+  const east = wrapDeg180(p1.lon - p0.lon) * 111_320 * Math.cos(meanLat);
   const north = (p1.lat - p0.lat) * 111_320;
   return {
     east: east / dt,
@@ -171,6 +178,16 @@ function velocityMps(p0, p1, dt) {
 }
 
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
+
+/** The run of consecutive grid indices in sorted `idxs` that contains `k`. */
+function contiguousRunAround(idxs, k) {
+  const p = idxs.indexOf(k);
+  let lo = p;
+  while (lo > 0 && idxs[lo - 1] === idxs[lo] - 1) lo -= 1;
+  let hi = p;
+  while (hi < idxs.length - 1 && idxs[hi + 1] === idxs[hi] + 1) hi += 1;
+  return idxs.slice(lo, hi + 1);
+}
 
 /**
  * Rendezvous signature — the observed behavioural geometry that separates a
@@ -205,7 +222,8 @@ function rendezvousSignature(grid, pa, pb, d, kMin, nearIdx, cfg) {
       if (vb) holdSpeedB.push(vb.speed);
       if (va && vb && va.speed > 0.05 && vb.speed > 0.05) {
         const dot = va.east * vb.east + va.north * vb.north;
-        cosines.push(dot / (va.speed * vb.speed * dt * dt));
+        // velocities are already per second, so the cosine is the plain ratio
+        cosines.push(dot / (va.speed * vb.speed));
       }
     } else {
       if (va) transitA.push(va.speed);
@@ -251,6 +269,9 @@ function rendezvousSignature(grid, pa, pb, d, kMin, nearIdx, cfg) {
     1 - Math.min(...d.filter((x) => x != null)) / cfg.rNearM,
   );
 
+  // co-motion is reported as a measured field but is deliberately not a term:
+  // two entities drifting together score high on it, which is the coincidence
+  // this signature is meant to separate from a deliberate meet.
   const strength =
     0.3 * reachTerm +
     0.3 * mutualLoiterTerm +
@@ -314,10 +335,6 @@ export function analyzePair(a, b, config = {}) {
   }
   if (nearIdx.length === 0) return null;
 
-  const dwellS =
-    (nearIdx[nearIdx.length - 1] - nearIdx[0]) * cfg.gridDtS + cfg.gridDtS;
-  if (dwellS < cfg.tMinDwellS) return null;
-
   // minimum separation
   let kMin = -1;
   let minSep = Infinity;
@@ -327,6 +344,13 @@ export function analyzePair(a, b, config = {}) {
       kMin = i;
     }
   }
+
+  // Dwell is the one contiguous run of close samples that holds the closest
+  // approach. Two separate crossings are two runs, so the gap between them is
+  // never counted as time held together.
+  const run = contiguousRunAround(nearIdx, kMin);
+  const dwellS = (run[run.length - 1] - run[0]) * cfg.gridDtS + cfg.gridDtS;
+  if (dwellS < cfg.tMinDwellS) return null;
 
   // approach: separation strictly larger before the minimum; depart: after
   let approached = false;
@@ -345,7 +369,7 @@ export function analyzePair(a, b, config = {}) {
   }
   if (cfg.requireApproachDepart && !(approached || departed)) return null;
 
-  const signature = rendezvousSignature(grid, pa, pb, d, kMin, nearIdx, cfg);
+  const signature = rendezvousSignature(grid, pa, pb, d, kMin, run, cfg);
 
   return {
     a: {
@@ -361,13 +385,15 @@ export function analyzePair(a, b, config = {}) {
       label: b.label ?? null,
     },
     tClosest: grid[kMin],
-    tStart: grid[nearIdx[0]],
-    tEnd: grid[nearIdx[nearIdx.length - 1]],
+    tStart: grid[run[0]],
+    tEnd: grid[run[run.length - 1]],
     minSeparationM: Math.round(minSep * 10) / 10,
     dwellS: Math.round(dwellS * 10) / 10,
     closest: {
       lat: (pa[kMin].lat + pb[kMin].lat) / 2,
-      lon: (pa[kMin].lon + pb[kMin].lon) / 2,
+      lon: wrapDeg180(
+        pa[kMin].lon + wrapDeg180(pb[kMin].lon - pa[kMin].lon) / 2,
+      ),
     },
     approached,
     departed,
@@ -383,40 +409,56 @@ export function analyzePair(a, b, config = {}) {
   };
 }
 
-/** Spatial + temporal coarse gate → candidate pair indices. */
+/**
+ * Spatial cell of a fix in a global Cartesian frame (metres, Earth-centred).
+ * Working in 3D means points either side of the antimeridian, or near a pole,
+ * land in neighbouring cells, with no longitude wrap to special-case.
+ */
+function fixCell(p, cellM) {
+  const toRad = Math.PI / 180;
+  const latR = p.lat * toRad;
+  const lonR = p.lon * toRad;
+  const horizontal = EARTH_R_M * Math.cos(latR);
+  return [
+    Math.floor((horizontal * Math.cos(lonR)) / cellM),
+    Math.floor((horizontal * Math.sin(lonR)) / cellM),
+    Math.floor((EARTH_R_M * Math.sin(latR)) / cellM),
+  ];
+}
+
+/**
+ * Spatial + temporal coarse gate → candidate pair indices. Each track is
+ * indexed by the cells its own fixes occupy, not by one bounding box, so two
+ * tracks are paired only when they actually pass within a neighbouring cell.
+ */
 function candidatePairs(tracks, cfg) {
-  const buckets = new Map();
+  const buckets = new Map(); // cell key -> track indices already indexed there
   const pairs = new Set();
-  const key = (bx, by) => `${bx}:${by}`;
-  // metres-per-degree varies with latitude; a coarse degree bucket is enough
-  // for gating and avoids projecting. Convert bucketM to a degree box at the
-  // track's mean latitude.
-  const degLat = cfg.bucketM / 111_320;
+  const key = (c) => c.join(':');
   for (let idx = 0; idx < tracks.length; idx += 1) {
-    const bb = bbox(tracks[idx]);
-    const meanLat = (bb.latMin + bb.latMax) / 2;
-    const degLon =
-      cfg.bucketM /
-      (111_320 * Math.max(0.05, Math.cos((meanLat * Math.PI) / 180)));
-    const bx0 = Math.floor(bb.lonMin / degLon);
-    const bx1 = Math.floor(bb.lonMax / degLon);
-    const by0 = Math.floor(bb.latMin / degLat);
-    const by1 = Math.floor(bb.latMax / degLat);
-    for (let bx = bx0 - 1; bx <= bx1 + 1; bx += 1) {
-      for (let by = by0 - 1; by <= by1 + 1; by += 1) {
-        const here = buckets.get(key(bx, by));
-        if (here)
-          for (const other of here)
-            if (other !== idx)
-              pairs.add(idx < other ? `${idx},${other}` : `${other},${idx}`);
-      }
+    const cells = new Map();
+    for (const p of tracks[idx].fixes) {
+      const c = fixCell(p, cfg.bucketM);
+      cells.set(key(c), c);
     }
-    for (let bx = bx0; bx <= bx1; bx += 1) {
-      for (let by = by0; by <= by1; by += 1) {
-        const k = key(bx, by);
-        if (!buckets.has(k)) buckets.set(k, []);
-        buckets.get(k).push(idx);
-      }
+    for (const c of cells.values()) {
+      for (let dx = -1; dx <= 1; dx += 1)
+        for (let dy = -1; dy <= 1; dy += 1)
+          for (let dz = -1; dz <= 1; dz += 1) {
+            const here = buckets.get(key([c[0] + dx, c[1] + dy, c[2] + dz]));
+            if (here)
+              for (const other of here)
+                if (other !== idx)
+                  pairs.add(
+                    idx < other ? `${idx},${other}` : `${other},${idx}`,
+                  );
+          }
+    }
+    for (const c of cells.values()) {
+      const k = key(c);
+      if (!buckets.has(k)) buckets.set(k, []);
+      const list = buckets.get(k);
+      if (list[list.length - 1] !== idx) list.push(idx);
     }
   }
   return [...pairs].map((s) => s.split(',').map(Number));

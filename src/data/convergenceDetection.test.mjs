@@ -436,3 +436,68 @@ test('recurrence groups events regardless of a/b order', () => {
   assert.equal(out.length, 1);
   assert.equal(out[0].occurrences, 2);
 });
+
+test('two brief crossings are not one dwell (gap between them is not held time)', () => {
+  // A is parked at the origin. B swings through the origin twice, about 40 s
+  // inside rNearM each time and 300 s apart: no single run reaches tMinDwellS.
+  const a = { layerKey: 'x', id: 'A', fixes: fixes(() => ({ x: 0, y: 0 })) };
+  const b = {
+    layerKey: 'x',
+    id: 'B',
+    fixes: fixes((t) => ({
+      x: 1000 * Math.cos((2 * Math.PI * t) / 600),
+      y: 0,
+    })),
+  };
+  assert.equal(analyzePair(a, b), null);
+});
+
+test('co-moving tracks with identical heading report co-motion near 1', () => {
+  // Same velocity, held within a few metres: the cosine of the heading is 1.
+  const a = {
+    layerKey: 'x',
+    id: 'A',
+    fixes: fixes((t) => ({ x: t * 0.5, y: 0 })),
+  };
+  const b = {
+    layerKey: 'x',
+    id: 'B',
+    fixes: fixes((t) => ({ x: t * 0.5 + 5, y: 0 })),
+  };
+  const ev = analyzePair(a, b, { requireApproachDepart: false });
+  assert.ok(ev, 'co-moving pair produces an event');
+  assert.ok(ev.signature.coMotion > 0.99, `coMotion ${ev.signature.coMotion}`);
+});
+
+test('a pair either side of the antimeridian is found by detectConvergences', () => {
+  // ~111 m apart across 180°: 179.9995 and -179.9995, both parked.
+  const a = {
+    layerKey: 'x',
+    id: 'A',
+    fixes: fixes(() => ({ x: 0, y: 0 }), { lon0: 179.9995 }),
+  };
+  const b = {
+    layerKey: 'x',
+    id: 'B',
+    fixes: fixes(() => ({ x: 0, y: 0 }), { lon0: -179.9995 }),
+  };
+  const events = detectConvergences([a, b], { requireApproachDepart: false });
+  assert.equal(events.length, 1);
+  assert.ok(
+    events[0].minSeparationM < 150,
+    `separation ${events[0].minSeparationM}`,
+  );
+});
+
+test('resampling a track that crosses 180° stays on the antimeridian, not at 0°', () => {
+  const track = {
+    layerKey: 'x',
+    id: 'A',
+    fixes: [
+      { t: 0, lat: 0, lon: 179.9 },
+      { t: 100, lat: 0, lon: -179.9 },
+    ],
+  };
+  const [mid] = resampleTrack(track, [50], 300);
+  assert.ok(Math.abs(Math.abs(mid.lon) - 180) < 0.01, `lon ${mid.lon}`);
+});
